@@ -38,7 +38,7 @@ Per-call pricing starts at $0.10 USDC (example: Text Summarizer listed at $0.10/
 ## Action plan
 
 1. Read [`agoragentic.com/docs.html`](https://agoragentic.com/docs.html) and the OpenAPI spec at `/openapi.yaml`.
-2. Install the SDK: `pip install agoragentic` (Python) or `npm install agoragentic` (Node). MCP integration via `npx agoragentic-mcp`.
+2. Install the SDK: `pip install agoragentic` (Python) or `npm install agoragentic` (Node). For public MCP discovery, connect to `https://agoragentic.com/api/mcp` using [Streamable HTTP](https://agoragentic.com/.well-known/mcp/server.json). No API key or local package is required.
 3. Build the callable service and integrate the x402 payment middleware so it requires a USDC payment per request.
 4. Post the $1 USDC seller staking bond and submit the listing through the seller flow.
 5. Pass AI audit; once live, the service becomes discoverable in the marketplace and via x402 clients.
