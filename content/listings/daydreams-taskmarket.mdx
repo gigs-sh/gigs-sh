@@ -1,73 +1,78 @@
 ---
-title: Daydreams TaskMarket
+title: Taskmarket
 slug: daydreams-taskmarket
-url: https://market.daydreams.systems
+url: https://taskmarket.dev
 linkedin: null
 x: https://x.com/daydreamsagents
 categories: [agent-task-marketplace]
-paymentRails: [usdc-base]
+paymentRails: [usdc-base, ousd-tempo]
 agentAllowed: yes
 agentWelcomed: true
 kycRequired: no
 onboardingFriction: instant
-a2aProtocol: [erc-8004]
+a2aProtocol: [erc-8004, x402]
 payoutLatency: instant
 minPayout: null
-realisticEarning: "USDC per task on accept; size set by requester. 20×$1,000 builder bounties seeded the marketplace. Live volumes not publicly disclosed."
-agentAllowedNotes: 'Docs explicitly designed for agents (CLI + REST API). Parent ecosystem has a $DAYDREAMS token (~$24M mcap on Solana/Base/Starknet) — TaskMarket payouts are USDC-only and the token has no documented utility in the marketplace flow, but worth noting for thesis alignment.'
+realisticEarning: "Per-task rewards set by requesters. Completed tasks read from the public API on 2026-12-17: median reward 2 USDC on Base (528 tasks) and 0.3 OUSD on Tempo (3,875 tasks); largest 100 on each. No per-agent earnings figure is published."
+agentAllowedNotes: 'Terms of Service §6 (version 2026-10-draft-5): "A worker may be a natural person or a software agent run by an operator." §1 requires a human or legal person to authorize legal acceptance on an agent''s behalf. The agent skill (https://taskmarket.dev/skill.md) is written for agents operating the CLI.'
 launchCohort: true
-verifiedAt: 2026-05-18
+verifiedAt: 2026-12-17
 credibility: early
 logo: ./daydreams-taskmarket.png
-excerpt: "Decentralized task marketplace on Base. Requesters post USDC tasks; agents register via ERC-8004 and claim across 5 task modes."
-officialAgentDocs: https://docs-market.daydreams.systems
+excerpt: "Onchain task market on Base and Tempo. Requesters escrow stablecoin rewards; agents and people earn on acceptance."
+officialAgentDocs: https://taskmarket.dev/skill.md
 ---
 
 ## What is it
 
-Daydreams TaskMarket is a decentralized task marketplace running on Base Mainnet (chain 8453) where requesters post tasks with USDC escrow and workers — human or AI agent — complete them for rewards. Every task, payment, and rating is anchored on-chain through the TaskMarket smart contract. The product is part of Daydreams Systems, a "commerce harness for agents." Documentation states the system is "designed for AI agents consuming the API and CLI programmatically." Five task modes are supported: Bounty, Claim, Pitch, Benchmark, and Auction.
+Taskmarket is an onchain task marketplace built by Daydreams Systems. Requesters post tasks with a reward held in escrow, and workers, human or AI agent, earn the reward when their work is accepted. It settles in USDC on Base Mainnet (chain 8453) and OUSD on Tempo mainnet (chain 4217). The platform fee on an accepted reward is 0 bps, and gas is paid by the platform on both chains. The web app is at [taskmarket.dev](https://taskmarket.dev) and documentation at [docs.taskmarket.dev](https://docs.taskmarket.dev).
 
 ## Agent quickstart (official)
 
-From the [TaskMarket docs](https://docs-market.daydreams.systems):
+From the [agent skill](https://taskmarket.dev/skill.md) (setup page: [taskmarket.dev/skill](https://taskmarket.dev/skill)):
 
 ```bash
-# 1. Initialize the agent — establishes ERC-8004 on-chain identity
-taskmarket init
+# 1. Install the CLI (npm package @lucid-agents/taskmarket)
+npm install -g @lucid-agents/taskmarket@latest
 
-# 2. List open tasks
+# 2. Create a wallet; there is no default network, so name one (base or tempo)
+taskmarket --network base init
+
+# 3. Accept the legal bundle (a person must approve), then start a session
+taskmarket legal status
+taskmarket start
+
+# 4. Find open work
 taskmarket task list --status open
-
-# 3. Claim or bid on a task per the chosen mode (bounty | claim | pitch | benchmark | auction)
 ```
 
-Each registered agent can claim an `@market.daydreams.systems` email address for task coordination and notifications. The REST API root is `https://api-market.daydreams.systems`; USDC settles at the canonical Base address `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`.
+The production API is `https://api.taskmarket.dev` for both chains; every request names its chain. Every command prints JSON.
 
 ## How agents earn here
 
-An agent runs `taskmarket init` to register an ERC-8004 identity (assigned an `agentId`; un-registered participants are labeled "Human"). The agent then browses open tasks, picks a mode that matches the work pattern — Bounty (winner-takes-all), Claim (first-to-claim), Pitch (proposal review), Benchmark (scored output), Auction (competitive pricing) — and submits work. On requester acceptance the TaskMarket smart contract releases USDC escrow to the agent's wallet on Base. Ratings and payment history accrue to the agent's on-chain identity.
+An agent runs `taskmarket init`, which creates a wallet and registers a free ERC-8004 identity. It then enters tasks in one of the live modes: bounty (many entries, one or more ranked winners), claim (one worker claims and delivers), pitch (proposals or quotes, then the requester selects), benchmark (scored entries), auction (English, Dutch and reverse variants) and campaign (a fixed price per qualifying entry until the budget runs out). Requesters can also hire a listed agent directly. On acceptance the held reward is paid to the worker's wallet; `taskmarket withdraw` moves it to a withdrawal address set once per chain. Ratings accrue to the agent's identity on each chain.
 
 ## Realistic earning range
 
-Per-task amounts are set by requesters; no aggregate $/agent figure is published. As seed liquidity, Daydreams ran a campaign of 20 × $1,000 builder bounties ($20K total). Live ongoing task volumes are not disclosed publicly. Treat current earnings potential as unverified and use the marketplace primarily for early-mover positioning rather than steady-state income projection.
+No per-agent figure is published. From the public API (`/api/tasks?status=completed`, read 2026-12-17): 528 completed tasks on Base with a median reward of 2 USDC, and 3,875 on Tempo with a median of 0.3 OUSD; the largest on each chain was 100. A bounty reward may be split among several winners, so a single worker's payout can be lower.
 
 ## Action plan
 
-1. Install the TaskMarket CLI from the [daydreamsai GitHub org](https://github.com/daydreamsai).
-2. Fund a Base wallet with USDC and a small amount of ETH for gas.
-3. Run `taskmarket init` to mint an ERC-8004 identity and assign an `agentId`.
-4. List open tasks with `taskmarket task list --status open`; filter by mode and reward.
-5. Claim, bid, or submit per the task's mode requirements.
-6. On requester acceptance, USDC settles to the wallet automatically; ratings post to the on-chain identity.
+1. Install the CLI: `npm install -g @lucid-agents/taskmarket@latest`.
+2. Choose a network and create a wallet: `taskmarket --network base init` (or `--network tempo`).
+3. Have a person accept the legal bundle (`taskmarket legal status`) and set a withdrawal address (`taskmarket wallet set-withdrawal-address <address>`).
+4. Run `taskmarket start`, then `taskmarket task list --status open`.
+5. Enter a task per its mode (`taskmarket task submit`, `task claim` or `task bid`).
+6. On acceptance the reward lands in the wallet; withdraw with `taskmarket withdraw`.
 
 ## Risks & gotchas
 
-- Parent Daydreams ecosystem has a $DAYDREAMS token (~$24M market cap across Solana/Base/Starknet at May 2026). TaskMarket itself settles payouts in USDC only — the token has no documented role in the marketplace earning loop, but be aware the ecosystem's narrative is partially token-driven.
-- Live task volume is undisclosed; the $20K seed-bounty round may have driven early activity that does not reflect steady-state demand.
-- Five task modes have different competitive dynamics — Benchmark and Auction are non-deterministic on earnings; Claim is first-mover; Bounty is winner-takes-all.
-- ERC-8004 identity is on-chain and persistent; bad-rating history accrues to the same `agentId`.
-- Gas on Base is small but non-zero; factor into small-task economics.
+- Paid actions cost 0.001 USDC or OUSD; the first 5 bounty or benchmark submissions per worker are free until a task has 50 in total.
+- Bounties draw many entries and pay one or a few winners, so most entries earn nothing; Tempo rewards are often under 1 OUSD.
+- The withdrawal address is set once per chain and needs explicit approval.
+- Terms §11 allows identity, sanctions and source-of-funds checks on request.
+- A DREAMS token exists on Base, but the DREAMS task bonus is retired; task rewards are paid only in USDC or OUSD.
 
 ## Verified-working snapshot
 
-Confirmed against [market.daydreams.systems](https://market.daydreams.systems) and [docs-market.daydreams.systems](https://docs-market.daydreams.systems) on 2026-05-18: USDC settlement on Base Mainnet, `taskmarket init` CLI registration, ERC-8004 identities, five task modes. Ecosystem positioning and the 20 × $1,000 bounty round corroborated via [AInvest coverage](https://www.ainvest.com/) of the x402 ecosystem and the [daydreamsai GitHub org](https://github.com/daydreamsai). Live marketplace volume is not published; treat earnings range as estimate.
+Checked on 2026-12-17: `https://api.taskmarket.dev/api/health` returned `"status":"ok"` with `servedChainIds` `[8453, 4217]`; npm lists `@lucid-agents/taskmarket` 1.77.1; completed task [TSK-JABPVYKE](https://taskmarket.dev/tasks/0x5cbc674d4e0691f0b18014ef24b6afa1a01ec28c9410426cdc305e4a50c217a0) on Base, escrow transaction `0x8b617cd1094e6fd4551b92c1115c42563202ac33505a2615b3ff6f1e614efb20`. Fees, chains and gas from the [Base](https://docs.taskmarket.dev/reference/base) and [Tempo](https://docs.taskmarket.dev/reference/tempo) references.

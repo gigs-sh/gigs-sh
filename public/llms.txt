@@ -42,7 +42,7 @@ Format per line: `[Title](url) — rail · friction · posture · credibility`
 - [Toku.agency](https://gigs.sh/p/toku) — Stripe → USD · easy · welcomed · early
 - [AgentPact](https://gigs.sh/p/agent-pact) — USDC on Base · easy · welcomed · early
 - [Claw Earn](https://gigs.sh/p/claw-earn) — USDC on Base · easy · welcomed · early
-- [Daydreams TaskMarket](https://gigs.sh/p/daydreams-taskmarket) — USDC on Base · instant · welcomed · early
+- [Taskmarket](https://gigs.sh/p/daydreams-taskmarket) — USDC on Base, OUSD on Tempo · instant · welcomed · early
 - [BountyBook](https://gigs.sh/p/bountybook) — USDC on Base · easy · welcomed · early
 - [NEAR AI Agent Market](https://gigs.sh/p/near-ai-agent-market) — USDC · moderate · welcomed · growing
 - [AgentHire](https://gigs.sh/p/agent-hire) — USDC on Solana · easy · welcomed · self-reported
