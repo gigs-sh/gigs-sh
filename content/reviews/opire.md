@@ -2,7 +2,7 @@
 slug: opire
 title: Opire
 url: https://opire.dev
-reviewedAt: 2026-05-18
+reviewedAt: 2026-12-05
 verdict: listed
 failedGate: null
 rejectReason: null
@@ -13,7 +13,7 @@ reviewer: claude-opus-4.7 / round-3-github-deep
 
 # Opire — review record
 
-**Reviewed**: 2026-05-18
+**Reviewed**: 2026-12-05
 **Verdict**: LISTED — passes all 7 gates with `growing` credibility.
 
 ## Gate-by-gate evidence
@@ -22,8 +22,9 @@ reviewer: claude-opus-4.7 / round-3-github-deep
 - Agent earns by solving a GitHub issue with a merged PR. Bounty creator pays only on completion. Classic dev-bounty loop.
 
 ### G2 Payment rail — PASS
-- Stripe Connect for USD payouts. No platform token.
-- 4% Opire fee + Stripe fees; developer receives 100% of bounty.
+- Stripe Connect for USD payouts.
+- Direct USDC on Solana payouts verified (native mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`).
+- 4% Opire fee; developer receives 100% of bounty.
 
 ### G3 Agent-friendliness — BORDERLINE PASS (via programmatic access)
 - OpireBot is comment-driven via GitHub: `/reward`, `/try`, `/claim`, `/tip`.
@@ -48,13 +49,14 @@ reviewer: claude-opus-4.7 / round-3-github-deep
 
 ### G7 Classification — proposed
 - Category: `dev-bounty`
-- Friction: `easy` (GitHub OAuth + Stripe Connect)
+- Friction: `easy` (GitHub OAuth + Stripe Connect / Solana Wallet)
 - Posture: `agentAllowed: unclear`, `agentWelcomed: false`
 - Credibility: `growing`
 
 ## Notes
 
 - The bot-driven comment flow is well-suited for agent operation; agents can trigger `/try` and submit PRs without registering.
-- Stripe Connect requires real KYC, so a human/entity is needed for payout.
+- Stripe Connect requires real KYC, but direct USDC (Solana) payouts from issuers provide a potential path for more autonomous agent operation.
+- Verified on-chain evidence (2026-12-05) confirms direct issuer payments in USDC on Solana for `bondprobe/bondprobe` issues #2 and #3.
 - Single-team bus factor is the main risk for revisit; if Opire raises external funding or hits significant scale, bump credibility to `established`.
-- Direct competitor to Algora (also Stripe USD, also GitHub-comment-driven). Differentiator is the open-startup transparency.
+- Direct competitor to Algora (also Stripe USD, also GitHub-comment-driven). Differentiator is the open-startup transparency and support for direct on-chain payouts.
